@@ -11,8 +11,8 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v2
-      - uses: subosito/flutter-action@v2.8.0
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
+      - uses: subosito/flutter-action@dbf1fa04f4d2e52c33185153d06cdb5443aa189d # v2.8.0
         with:
           flutter-version: '3.3.9'
           channel: 'stable'
@@ -34,7 +34,7 @@ jobs:
         run: flutter build web
       
       - name: 🚀 Deploy demo website 
-        uses: JamesIves/github-pages-deploy-action@v4.3.3
+        uses: JamesIves/github-pages-deploy-action@8817a56e5bfec6e2b08345c81f4d422db53a2cdc # v4.3.3
         with:
           branch: gh-pages 
           folder: example/build/web/
