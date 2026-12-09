@@ -1,0 +1,27 @@
+# Fails when .github/workflows/actions.lock no longer matches the workflows, which GitHub would then refuse to start
+# (CLK-1681368). After changing a workflow, run `gh actions-lock --no-narrow` and commit the lockfile with it.
+name: Verify actions lockfile
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/**
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install gh-actions-lock
+        # v0.4.1 is an immutable release, so the tag cannot be moved to another commit
+        run: gh extension install github/gh-actions-lock --pin v0.4.1
+      - name: Verify the lockfile
+        run: gh actions-lock --verify-local
